@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:proj1/widgets/contacts_grid.dart';
 import 'package:proj1/widgets/social.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -63,21 +64,7 @@ class MyContacts extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 20),
-                GridView.builder(
-                  itemCount: socailMedia.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                  ),
-                  itemBuilder: (mycontext, index) {
-                    return SocialMediaIcon(
-                      socialMedia: socailMedia.keys.toList()[index],
-                      socialMediaLink: socailMedia.values.toList()[index],
-                    );
-                  },
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.only(top: 35, left: 20, right: 20),
-                ),
+                ContactsGrid(socailMedia: socailMedia),
               ],
             ),
           ),
@@ -86,3 +73,5 @@ class MyContacts extends StatelessWidget {
     );
   }
 }
+
+
