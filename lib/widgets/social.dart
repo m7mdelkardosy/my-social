@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:proj1/widgets/start.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SocialMediaIcon extends StatelessWidget {
@@ -21,10 +22,11 @@ class SocialMediaIcon extends StatelessWidget {
           radius: 40,
         ),
         onTap: () {
-          launchUrl(
-            Uri.parse(socialMediaLink),
-            mode: LaunchMode.externalApplication,
-          );
+         Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (context) =>  StartSocialMedia(socialMedia: '', socialMediaLink: socialMediaLink,),
+    ),
+  );
         },
       ),
     );
