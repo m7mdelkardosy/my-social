@@ -22,11 +22,22 @@ class SocialMediaIcon extends StatelessWidget {
           radius: 40,
         ),
         onTap: () {
-         Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (context) =>  StartSocialMedia(socialMedia: '', socialMediaLink: socialMediaLink,),
-    ),
-  );
+          showModalBottomSheet(
+            context: context,
+            builder: (context) {
+              return Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    launchUrl(
+                      Uri.parse(socialMediaLink),
+                      mode: LaunchMode.externalApplication,
+                    );
+                  },
+                  child: Text("start $socialMedia"),
+                ),
+              );
+            },
+          );
         },
       ),
     );
